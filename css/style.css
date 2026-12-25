@@ -1389,3 +1389,45 @@ section { padding: 64px 0; }
 .ny-others-title { font-size: 1rem; color: var(--gold); margin-bottom: 10px; }
 
 .cart-note { color: var(--gold); font-weight: 700; }
+
+/* ── 商品分類可收合（<details class="cat-block">）──
+   標題列就是 <summary>，沿用 .cat-title 的金色字與底線，右邊加「N 款」與 ＋／－。
+   手機上由 js/menu-fold.js 預設收起來；HTML 裡一律帶 open，所以 JS 沒跑到也只是整份攤開。 */
+.cat-block { margin-top: 40px; scroll-margin-top: 72px; }   /* 分類照片連結跳過來時不被 sticky 頁首擋住 */
+.cat-block:first-of-type { margin-top: 0; }
+.cat-block > summary.cat-title {
+  list-style: none;
+  cursor: pointer;
+  margin: 0;                        /* 蓋掉 .cat-title 原本給 <h3> 用的上下 margin */
+  padding: 12px 0 10px;
+  min-height: 52px;                 /* 手指點得到的高度 */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-block > summary.cat-title::-webkit-details-marker { display: none; }
+.cat-block > summary.cat-title::marker { content: ""; }
+.cat-block > summary.cat-title:hover .cat-title-text { color: var(--gold-light); }
+.cat-block > summary.cat-title:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.cat-title-text { flex: 1; }
+.cat-count { font-size: 0.8rem; font-weight: 400; color: var(--text-mute); }
+.cat-count:empty { display: none; }
+.cat-block > summary.cat-title::after {
+  content: "＋";
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.cat-block[open] > summary.cat-title::after { content: "－"; }
+.cat-body { display: flow-root; padding-top: 18px; }   /* flow-root：把浮右的分類照片包在裡面 */
+.cat-foot { text-align: right; margin-top: 16px; clear: both; }
+.cat-foot .cat-back { display: inline-block; }
+
+@media (max-width: 600px) {
+  .cat-block { margin-top: 14px; }  /* 收起來是一條一條的標題列，間距不用像攤開時那麼大 */
+}

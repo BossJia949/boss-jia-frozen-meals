@@ -766,399 +766,443 @@
       <span class="menu-download-note">整份菜單一個檔案，方便轉傳給家人</span>
     </p>
 
+    <!-- ══ 商品分類（可收合）══
+         每個分類是一個 <details>（瀏覽器原生的展開／收合，不靠 JS 也能點）。
+         HTML 裡一律帶 open：就算 js/menu-fold.js 沒跑到，也只是整份攤開，照樣能訂購。
+         手機（≤600px）由 js/menu-fold.js 在載入時先收起來 —— 整份攤開在手機上有 7600px，
+         要滑將近 10 個螢幕才到結帳。標題旁的「N 款」也是程式數 .menu-item 數出來的，
+         不寫死（才剛被 meta 裡寫死的「35款」咬過一次）。
+         新增品項：放進該分類 .menu-list 的最後面就好，不用動其他地方。
+         ⚠️ 分類 id（#cat-1～#cat-6）在 <details> 上，上面的分類照片連結靠它。 -->
     <!-- 輕鬆上桌 -->
-    <h3 class="cat-title" id="cat-1">輕鬆上桌<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <img src="images/dish-chicken.jpg" alt="老闆家滑蛋雞肉料理實拍" loading="lazy" width="800" height="800">
-      <figcaption>加熱即上桌，配飯剛剛好</figcaption>
-    </figure>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">三杯雞腿丁</span>
-        <select class="item-variant" aria-label="三杯雞腿丁 規格">
-          <option value="小|150">小 $150</option>
-          <option value="5包|700">5包 $700</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="三杯雞腿丁">加入</button>
+    <details class="cat-block" id="cat-1" open>
+      <summary class="cat-title"><span class="cat-title-text">輕鬆上桌</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <img src="images/dish-chicken.jpg" alt="老闆家滑蛋雞肉料理實拍" loading="lazy" width="800" height="800">
+          <figcaption>加熱即上桌，配飯剛剛好</figcaption>
+        </figure>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">三杯雞腿丁</span>
+            <select class="item-variant" aria-label="三杯雞腿丁 規格">
+              <option value="小|150">小 $150</option>
+              <option value="5包|700">5包 $700</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="三杯雞腿丁">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">蔥燒雞腿丁</span>
+            <select class="item-variant" aria-label="蔥燒雞腿丁 規格">
+              <option value="小|150">小 $150</option>
+              <option value="5包|700">5包 $700</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="蔥燒雞腿丁">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">照燒雞腿丁</span>
+            <select class="item-variant" aria-label="照燒雞腿丁 規格">
+              <option value="小|150">小 $150</option>
+              <option value="5包|700">5包 $700</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="照燒雞腿丁">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">日式醬燒雞腿丁</span>
+            <select class="item-variant" aria-label="日式醬燒雞腿丁 規格">
+              <option value="小|150">小 $150</option>
+              <option value="5包|700">5包 $700</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="日式醬燒雞腿丁">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">鹽麴鮮菇蒸嫩雞</span>
+            <select class="item-variant" aria-label="鹽麴鮮菇蒸嫩雞 規格">
+              <option value="小|175">小 $175</option>
+              <option value="5包|820">5包 $820</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="鹽麴鮮菇蒸嫩雞">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">手工腐乳燒雞 <span class="tag-new">NEW</span></span>
+            <select class="item-variant" aria-label="手工腐乳燒雞 規格">
+              <option value="小|175">小 $175</option>
+              <option value="5包|820">5包 $820</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="手工腐乳燒雞">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">家傳咖哩雞腿丁</span>
+            <select class="item-variant" aria-label="家傳咖哩雞腿丁 規格">
+              <option value="小 一組6包|850">小 一組6包 $850</option>
+            </select>
+            <button class="btn btn-add" data-name="家傳咖哩雞腿丁">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">蔥燒雞腿丁</span>
-        <select class="item-variant" aria-label="蔥燒雞腿丁 規格">
-          <option value="小|150">小 $150</option>
-          <option value="5包|700">5包 $700</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="蔥燒雞腿丁">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">照燒雞腿丁</span>
-        <select class="item-variant" aria-label="照燒雞腿丁 規格">
-          <option value="小|150">小 $150</option>
-          <option value="5包|700">5包 $700</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="照燒雞腿丁">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">日式醬燒雞腿丁</span>
-        <select class="item-variant" aria-label="日式醬燒雞腿丁 規格">
-          <option value="小|150">小 $150</option>
-          <option value="5包|700">5包 $700</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="日式醬燒雞腿丁">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">鹽麴鮮菇蒸嫩雞</span>
-        <select class="item-variant" aria-label="鹽麴鮮菇蒸嫩雞 規格">
-          <option value="小|175">小 $175</option>
-          <option value="5包|820">5包 $820</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="鹽麴鮮菇蒸嫩雞">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">手工腐乳燒雞 <span class="tag-new">NEW</span></span>
-        <select class="item-variant" aria-label="手工腐乳燒雞 規格">
-          <option value="小|175">小 $175</option>
-          <option value="5包|820">5包 $820</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="手工腐乳燒雞">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">家傳咖哩雞腿丁</span>
-        <select class="item-variant" aria-label="家傳咖哩雞腿丁 規格">
-          <option value="小 一組6包|850">小 一組6包 $850</option>
-        </select>
-        <button class="btn btn-add" data-name="家傳咖哩雞腿丁">加入</button>
-      </div>
-    </div>
+    </details>
 
     <!-- 絕配美味 -->
-    <h3 class="cat-title" id="cat-2">絕配美味<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <img src="images/麻婆肉醬.jpg" alt="老闆家麻婆肉醬煮成的麻婆豆腐" loading="lazy" width="870" height="865">
-      <figcaption>手作肉燥，配飯、配麵、配青菜都合適</figcaption>
-    </figure>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">泰式打拋豬肉</span>
-        <select class="item-variant" aria-label="泰式打拋豬肉 規格">
-          <option value="小3包|525">小3包 $525</option>
-          <option value="5包|820">5包 $820</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <!-- 唯一可選辣度的品項。cart.js 看到 .item-option 就會把它併進規格名稱，
-             訂單會變成「泰式打拋豬肉（大・微辣）」。其他商品沒有這個下拉，行為不變。 -->
-        <select class="item-option" aria-label="泰式打拋豬肉 辣度">
-          <option value="微辣" selected>微辣</option>
-          <option value="不辣">不辣</option>
-          <option value="小辣">小辣</option>
-        </select>
-        <button class="btn btn-add" data-name="泰式打拋豬肉">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">雙椒皮蛋肉燥</span>
-        <select class="item-variant" aria-label="雙椒皮蛋肉燥 規格">
-          <option value="小3包|525">小3包 $525</option>
-          <option value="5包|820">5包 $820</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="雙椒皮蛋肉燥">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">魚池香菇肉燥</span>
-        <select class="item-variant" aria-label="魚池香菇肉燥 規格">
-          <option value="小3包|450">小3包 $450</option>
-          <option value="6包|850">6包 $850</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="魚池香菇肉燥">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">鮮脆瓜仔肉燥</span>
-        <select class="item-variant" aria-label="鮮脆瓜仔肉燥 規格">
-          <option value="小3包|450">小3包 $450</option>
-          <option value="6包|850">6包 $850</option>
-          <option value="大|430">大 $430</option>
-        </select>
-        <button class="btn btn-add" data-name="鮮脆瓜仔肉燥">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">秘製台式炸醬</span>
-        <select class="item-variant" aria-label="秘製台式炸醬 規格">
-          <option value="小3包|525">小3包 $525</option>
-          <option value="5包|820">5包 $820</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="秘製台式炸醬">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">麻婆肉醬</span>
-        <select class="item-variant" aria-label="麻婆肉醬 規格">
-          <option value="小1包|250">小1包 $250</option>
-          <option value="3包|700">3包 $700</option>
-          <option value="大|450">大 $450</option>
-        </select>
-        <button class="btn btn-add" data-name="麻婆肉醬">加入</button>
-      </div>
-      <div class="menu-item has-note">
-        <span class="item-name">義式番茄肉醬 <span class="tag-new">NEW</span></span>
-        <!-- 整份菜單只有這一款標份量（卡片最下面那一行）。原因：常見問題寫「炸醬、肉燥類的小包
-             約 2 人份」，這款一包約 1 人份，客人容易把它歸到肉燥類、以為一包夠 2 人吃。
-             （老闆家 2026-12-25 指定標份量；日式肉味噌沒有這個問題，所以沒標。）
+    <details class="cat-block" id="cat-2" open>
+      <summary class="cat-title"><span class="cat-title-text">絕配美味</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <img src="images/麻婆肉醬.jpg" alt="老闆家麻婆肉醬煮成的麻婆豆腐" loading="lazy" width="870" height="865">
+          <figcaption>手作肉燥，配飯、配麵、配青菜都合適</figcaption>
+        </figure>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">泰式打拋豬肉</span>
+            <select class="item-variant" aria-label="泰式打拋豬肉 規格">
+              <option value="小3包|525">小3包 $525</option>
+              <option value="5包|820">5包 $820</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <!-- 唯一可選辣度的品項。cart.js 看到 .item-option 就會把它併進規格名稱，
+                 訂單會變成「泰式打拋豬肉（大・微辣）」。其他商品沒有這個下拉，行為不變。 -->
+            <select class="item-option" aria-label="泰式打拋豬肉 辣度">
+              <option value="微辣" selected>微辣</option>
+              <option value="不辣">不辣</option>
+              <option value="小辣">小辣</option>
+            </select>
+            <button class="btn btn-add" data-name="泰式打拋豬肉">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">雙椒皮蛋肉燥</span>
+            <select class="item-variant" aria-label="雙椒皮蛋肉燥 規格">
+              <option value="小3包|525">小3包 $525</option>
+              <option value="5包|820">5包 $820</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="雙椒皮蛋肉燥">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">魚池香菇肉燥</span>
+            <select class="item-variant" aria-label="魚池香菇肉燥 規格">
+              <option value="小3包|450">小3包 $450</option>
+              <option value="6包|850">6包 $850</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="魚池香菇肉燥">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">鮮脆瓜仔肉燥</span>
+            <select class="item-variant" aria-label="鮮脆瓜仔肉燥 規格">
+              <option value="小3包|450">小3包 $450</option>
+              <option value="6包|850">6包 $850</option>
+              <option value="大|430">大 $430</option>
+            </select>
+            <button class="btn btn-add" data-name="鮮脆瓜仔肉燥">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">秘製台式炸醬</span>
+            <select class="item-variant" aria-label="秘製台式炸醬 規格">
+              <option value="小3包|525">小3包 $525</option>
+              <option value="5包|820">5包 $820</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="秘製台式炸醬">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">麻婆肉醬</span>
+            <select class="item-variant" aria-label="麻婆肉醬 規格">
+              <option value="小1包|250">小1包 $250</option>
+              <option value="3包|700">3包 $700</option>
+              <option value="大|450">大 $450</option>
+            </select>
+            <button class="btn btn-add" data-name="麻婆肉醬">加入</button>
+          </div>
+          <div class="menu-item has-note">
+            <span class="item-name">義式番茄肉醬 <span class="tag-new">NEW</span></span>
+            <!-- 整份菜單只有這一款標份量（卡片最下面那一行）。原因：常見問題寫「炸醬、肉燥類的小包
+                 約 2 人份」，這款一包約 1 人份，客人容易把它歸到肉燥類、以為一包夠 2 人吃。
+                 （老闆家 2026-12-25 指定標份量；日式肉味噌沒有這個問題，所以沒標。）
 
-             標在卡片底部、不放品名底下：桌機兩欄時品名那一欄只有約 110px，
-             放在品名底下會被擠成兩行，整列從 62px 撐到 116px，連隔壁那張也被拉高。
+                 標在卡片底部、不放品名底下：桌機兩欄時品名那一欄只有約 110px，
+                 放在品名底下會被擠成兩行，整列從 62px 撐到 116px，連隔壁那張也被拉高。
 
-             只有「一組 8 包」這一個選項，沒有單包可買：老闆家規定一次要訂整組。
-             一包 $150、一組 $1200。要多買就多按幾次「加入」，購物車會顯示 x2、x3。
-             之前賣過，2026-12-25 起改成常態訂購。 -->
-        <select class="item-variant" aria-label="義式番茄肉醬 規格">
-          <option value="一組8包|1200">一組8包 $1200</option>
-        </select>
-        <button class="btn btn-add" data-name="義式番茄肉醬">加入</button>
-        <small class="item-note">每包 150 克，大約 1 人份</small>
+                 只有「一組 8 包」這一個選項，沒有單包可買：老闆家規定一次要訂整組。
+                 一包 $150、一組 $1200。要多買就多按幾次「加入」，購物車會顯示 x2、x3。
+                 之前賣過，2026-12-25 起改成常態訂購。 -->
+            <select class="item-variant" aria-label="義式番茄肉醬 規格">
+              <option value="一組8包|1200">一組8包 $1200</option>
+            </select>
+            <button class="btn btn-add" data-name="義式番茄肉醬">加入</button>
+            <small class="item-note">每包 150 克，大約 1 人份</small>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">日式肉味噌 <span class="tag-new">NEW</span></span>
+            <select class="item-variant" aria-label="日式肉味噌 規格">
+              <option value="一組3包|450">一組3包 $450</option>
+            </select>
+            <button class="btn btn-add" data-name="日式肉味噌">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">日式肉味噌 <span class="tag-new">NEW</span></span>
-        <select class="item-variant" aria-label="日式肉味噌 規格">
-          <option value="一組3包|450">一組3包 $450</option>
-        </select>
-        <button class="btn btn-add" data-name="日式肉味噌">加入</button>
-      </div>
-    </div>
+    </details>
 
     <!-- 純淨蔬食 -->
-    <h3 class="cat-title" id="cat-3">純淨蔬食<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <img src="images/南瓜濃湯.jpg" alt="老闆家香甜南瓜濃湯實拍" loading="lazy" width="1000" height="1000">
-      <!-- ⚠️ 照片是南瓜濃湯，但那碗不是素的版本，所以文案不指涉照片本身，
-           改講整個分類。避免讓吃素的客人誤以為照片裡那碗就是素食品項。 -->
-      <figcaption>吃素的朋友，這一區都能挑（部分品項為五辛素）</figcaption>
-    </figure>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">素麻婆醬</span>
-        <select class="item-variant" aria-label="素麻婆醬 規格">
-          <option value="小|130">小 $130</option>
-          <option value="3包|350">3包 $350</option>
-          <option value="大|250">大 $250</option>
-        </select>
-        <button class="btn btn-add" data-name="素麻婆醬">加入</button>
+    <details class="cat-block" id="cat-3" open>
+      <summary class="cat-title"><span class="cat-title-text">純淨蔬食</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <img src="images/南瓜濃湯.jpg" alt="老闆家香甜南瓜濃湯實拍" loading="lazy" width="1000" height="1000">
+          <!-- ⚠️ 照片是南瓜濃湯，但那碗不是素的版本，所以文案不指涉照片本身，
+               改講整個分類。避免讓吃素的客人誤以為照片裡那碗就是素食品項。 -->
+          <figcaption>吃素的朋友，這一區都能挑（部分品項為五辛素）</figcaption>
+        </figure>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">素麻婆醬</span>
+            <select class="item-variant" aria-label="素麻婆醬 規格">
+              <option value="小|130">小 $130</option>
+              <option value="3包|350">3包 $350</option>
+              <option value="大|250">大 $250</option>
+            </select>
+            <button class="btn btn-add" data-name="素麻婆醬">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">咖哩醬（含洋蔥）</span>
+            <select class="item-variant" aria-label="咖哩醬 規格">
+              <option value="3包|430">3包 $430</option>
+              <option value="6包|800">6包 $800</option>
+            </select>
+            <button class="btn btn-add" data-name="咖哩醬（含洋蔥）">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">法式蘑菇濃湯（五辛素）</span>
+            <select class="item-variant" aria-label="法式蘑菇濃湯 規格">
+              <option value="3包|450">3包 $450</option>
+            </select>
+            <button class="btn btn-add" data-name="法式蘑菇濃湯（五辛素）">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">香甜南瓜濃湯（五辛素）</span>
+            <select class="item-variant" aria-label="香甜南瓜濃湯 規格">
+              <option value="3包|330">3包 $330</option>
+            </select>
+            <button class="btn btn-add" data-name="香甜南瓜濃湯（五辛素）">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">豆包五目拌飯 <span class="tag-new">NEW</span></span>
+            <select class="item-variant" aria-label="豆包五目拌飯 規格">
+              <option value="5包|750">5包 $750</option>
+            </select>
+            <button class="btn btn-add" data-name="豆包五目拌飯">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">咖哩醬（含洋蔥）</span>
-        <select class="item-variant" aria-label="咖哩醬 規格">
-          <option value="3包|430">3包 $430</option>
-          <option value="6包|800">6包 $800</option>
-        </select>
-        <button class="btn btn-add" data-name="咖哩醬（含洋蔥）">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">法式蘑菇濃湯（五辛素）</span>
-        <select class="item-variant" aria-label="法式蘑菇濃湯 規格">
-          <option value="3包|450">3包 $450</option>
-        </select>
-        <button class="btn btn-add" data-name="法式蘑菇濃湯（五辛素）">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">香甜南瓜濃湯（五辛素）</span>
-        <select class="item-variant" aria-label="香甜南瓜濃湯 規格">
-          <option value="3包|330">3包 $330</option>
-        </select>
-        <button class="btn btn-add" data-name="香甜南瓜濃湯（五辛素）">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">豆包五目拌飯 <span class="tag-new">NEW</span></span>
-        <select class="item-variant" aria-label="豆包五目拌飯 規格">
-          <option value="5包|750">5包 $750</option>
-        </select>
-        <button class="btn btn-add" data-name="豆包五目拌飯">加入</button>
-      </div>
-    </div>
+    </details>
 
     <!-- 暖心燉煮 -->
-    <h3 class="cat-title" id="cat-4">暖心燉煮<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <!-- alt 刻意不寫是哪一款雞湯：這張是老闆家 11/3 傳的情境照，沒確認過口味。
-           寫錯口味比寫得籠統糟 —— 六款裡只有剝皮辣椒會辣且無法做不辣，標錯會害到怕辣的客人。 -->
-      <img src="images/雞湯-情境照.jpg" alt="老闆家雞湯實拍，配荷包蛋與燙青菜" loading="lazy" width="1080" height="938">
-      <figcaption>整鍋燉到入味，退冰加熱就有一鍋好湯</figcaption>
-    </figure>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">魚池香菇雞湯</span>
-        <select class="item-variant" aria-label="魚池香菇雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="魚池香菇雞湯">加入</button>
+    <details class="cat-block" id="cat-4" open>
+      <summary class="cat-title"><span class="cat-title-text">暖心燉煮</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <!-- alt 刻意不寫是哪一款雞湯：這張是老闆家 11/3 傳的情境照，沒確認過口味。
+               寫錯口味比寫得籠統糟 —— 六款裡只有剝皮辣椒會辣且無法做不辣，標錯會害到怕辣的客人。 -->
+          <img src="images/雞湯-情境照.jpg" alt="老闆家雞湯實拍，配荷包蛋與燙青菜" loading="lazy" width="1080" height="938">
+          <figcaption>整鍋燉到入味，退冰加熱就有一鍋好湯</figcaption>
+        </figure>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">魚池香菇雞湯</span>
+            <select class="item-variant" aria-label="魚池香菇雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="魚池香菇雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">濃白蒜頭雞湯</span>
+            <select class="item-variant" aria-label="濃白蒜頭雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="濃白蒜頭雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">剝皮辣椒雞湯</span>
+            <select class="item-variant" aria-label="剝皮辣椒雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="剝皮辣椒雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">牛蒡雲耳雞湯</span>
+            <select class="item-variant" aria-label="牛蒡雲耳雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="牛蒡雲耳雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">鳳梨蔭瓜雞湯</span>
+            <select class="item-variant" aria-label="鳳梨蔭瓜雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="鳳梨蔭瓜雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">白胡椒雞湯</span>
+            <select class="item-variant" aria-label="白胡椒雞湯 規格">
+              <option value="單包|190">單包 $190</option>
+              <option value="3包|550">3包 $550</option>
+            </select>
+            <button class="btn btn-add" data-name="白胡椒雞湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">金針霜降肉片湯</span>
+            <select class="item-variant" aria-label="金針霜降肉片湯 規格">
+              <option value="單包|200">單包 $200</option>
+              <option value="3包|580">3包 $580</option>
+            </select>
+            <button class="btn btn-add" data-name="金針霜降肉片湯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">蘿蔔霜降肉片湯</span>
+            <select class="item-variant" aria-label="蘿蔔霜降肉片湯 規格">
+              <option value="單包|200">單包 $200</option>
+              <option value="3包|580">3包 $580</option>
+            </select>
+            <button class="btn btn-add" data-name="蘿蔔霜降肉片湯">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">濃白蒜頭雞湯</span>
-        <select class="item-variant" aria-label="濃白蒜頭雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="濃白蒜頭雞湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">剝皮辣椒雞湯</span>
-        <select class="item-variant" aria-label="剝皮辣椒雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="剝皮辣椒雞湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">牛蒡雲耳雞湯</span>
-        <select class="item-variant" aria-label="牛蒡雲耳雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="牛蒡雲耳雞湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">鳳梨蔭瓜雞湯</span>
-        <select class="item-variant" aria-label="鳳梨蔭瓜雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="鳳梨蔭瓜雞湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">白胡椒雞湯</span>
-        <select class="item-variant" aria-label="白胡椒雞湯 規格">
-          <option value="單包|190">單包 $190</option>
-          <option value="3包|550">3包 $550</option>
-        </select>
-        <button class="btn btn-add" data-name="白胡椒雞湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">金針霜降肉片湯</span>
-        <select class="item-variant" aria-label="金針霜降肉片湯 規格">
-          <option value="單包|200">單包 $200</option>
-          <option value="3包|580">3包 $580</option>
-        </select>
-        <button class="btn btn-add" data-name="金針霜降肉片湯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">蘿蔔霜降肉片湯</span>
-        <select class="item-variant" aria-label="蘿蔔霜降肉片湯 規格">
-          <option value="單包|200">單包 $200</option>
-          <option value="3包|580">3包 $580</option>
-        </select>
-        <button class="btn btn-add" data-name="蘿蔔霜降肉片湯">加入</button>
-      </div>
-    </div>
+    </details>
 
     <!-- 私房料理 -->
-    <h3 class="cat-title" id="cat-5">私房料理<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <img src="images/dish-braised-pork.jpg" alt="老闆家紅燒燉黑豬肉實拍" loading="lazy" width="800" height="800">
-      <figcaption>黑豬肉紅燒，燉出接近牛肉的口感</figcaption>
-    </figure>
-    <!-- 招牌故事：老闆家 2026-08-15 口述。這道菜的來歷本身就是最好的賣點，
-         圖說塞不下，所以另立一個區塊放。 -->
-    <p class="dish-note">
-      <b>紅燒燉黑豬肉</b>，是老闆為<b>不能吃牛肉的老闆娘</b>做的。
-      用黑豬肉慢慢紅燒，燉到口感很接近牛肉——加把麵條，就是一碗紅燒豬肉麵。
-      不能吃牛、又想念那碗牛肉麵的人，這道值得試試。
-    </p>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">客家純麻油雞</span>
-        <select class="item-variant" aria-label="客家純麻油雞 規格">
-          <option value="單包|280">單包 $280</option>
-          <option value="3包|800">3包 $800</option>
-        </select>
-        <!-- 米酒三選一。有客人不要酒（小孩吃、長輩、不喝酒），以前得在 LINE 另外交代，
-             容易漏掉；放進下拉，訂單會直接寫成「客家純麻油雞（單包・不加米酒）」。
-             預設「有米酒」＝原本的做法，所以沒注意到這個下拉的客人拿到的跟以前一樣。 -->
-        <select class="item-option" aria-label="客家純麻油雞 米酒">
-          <option value="有米酒" selected>有米酒</option>
-          <option value="酒煮掉">酒煮掉</option>
-          <option value="不加米酒">不加米酒</option>
-        </select>
-        <button class="btn btn-add" data-name="客家純麻油雞">加入</button>
+    <details class="cat-block" id="cat-5" open>
+      <summary class="cat-title"><span class="cat-title-text">私房料理</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <img src="images/dish-braised-pork.jpg" alt="老闆家紅燒燉黑豬肉實拍" loading="lazy" width="800" height="800">
+          <figcaption>黑豬肉紅燒，燉出接近牛肉的口感</figcaption>
+        </figure>
+        <!-- 招牌故事：老闆家 2026-08-15 口述。這道菜的來歷本身就是最好的賣點，
+             圖說塞不下，所以另立一個區塊放。 -->
+        <p class="dish-note">
+          <b>紅燒燉黑豬肉</b>，是老闆為<b>不能吃牛肉的老闆娘</b>做的。
+          用黑豬肉慢慢紅燒，燉到口感很接近牛肉——加把麵條，就是一碗紅燒豬肉麵。
+          不能吃牛、又想念那碗牛肉麵的人，這道值得試試。
+        </p>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">客家純麻油雞</span>
+            <select class="item-variant" aria-label="客家純麻油雞 規格">
+              <option value="單包|280">單包 $280</option>
+              <option value="3包|800">3包 $800</option>
+            </select>
+            <!-- 米酒三選一。有客人不要酒（小孩吃、長輩、不喝酒），以前得在 LINE 另外交代，
+                 容易漏掉；放進下拉，訂單會直接寫成「客家純麻油雞（單包・不加米酒）」。
+                 預設「有米酒」＝原本的做法，所以沒注意到這個下拉的客人拿到的跟以前一樣。 -->
+            <select class="item-option" aria-label="客家純麻油雞 米酒">
+              <option value="有米酒" selected>有米酒</option>
+              <option value="酒煮掉">酒煮掉</option>
+              <option value="不加米酒">不加米酒</option>
+            </select>
+            <button class="btn btn-add" data-name="客家純麻油雞">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">紅燒燉黑豬肉</span>
+            <select class="item-variant" aria-label="紅燒燉黑豬肉 規格">
+              <option value="小 3包|700">小 3包 $700</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="紅燒燉黑豬肉">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">客家控肉</span>
+            <select class="item-variant" aria-label="客家控肉 規格">
+              <option value="小 3包|750">小 3包 $750</option>
+              <option value="大|500">大 $500</option>
+            </select>
+            <button class="btn btn-add" data-name="客家控肉">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">雞肉五目拌飯 <span class="tag-new">NEW</span></span>
+            <select class="item-variant" aria-label="雞肉五目拌飯 規格">
+              <option value="5包|750">5包 $750</option>
+            </select>
+            <button class="btn btn-add" data-name="雞肉五目拌飯">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">馬鈴薯燉肉 <span class="tag-new">NEW</span></span>
+            <select class="item-variant" aria-label="馬鈴薯燉肉 規格">
+              <option value="3包|650">3包 $650</option>
+            </select>
+            <button class="btn btn-add" data-name="馬鈴薯燉肉">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">馬鈴薯燉雞</span>
+            <select class="item-variant" aria-label="馬鈴薯燉雞 規格">
+              <option value="單包|200">單包 $200</option>
+              <option value="3包|580">3包 $580</option>
+            </select>
+            <button class="btn btn-add" data-name="馬鈴薯燉雞">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">紅燒燉黑豬肉</span>
-        <select class="item-variant" aria-label="紅燒燉黑豬肉 規格">
-          <option value="小 3包|700">小 3包 $700</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="紅燒燉黑豬肉">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">客家控肉</span>
-        <select class="item-variant" aria-label="客家控肉 規格">
-          <option value="小 3包|750">小 3包 $750</option>
-          <option value="大|500">大 $500</option>
-        </select>
-        <button class="btn btn-add" data-name="客家控肉">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">雞肉五目拌飯 <span class="tag-new">NEW</span></span>
-        <select class="item-variant" aria-label="雞肉五目拌飯 規格">
-          <option value="5包|750">5包 $750</option>
-        </select>
-        <button class="btn btn-add" data-name="雞肉五目拌飯">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">馬鈴薯燉肉 <span class="tag-new">NEW</span></span>
-        <select class="item-variant" aria-label="馬鈴薯燉肉 規格">
-          <option value="3包|650">3包 $650</option>
-        </select>
-        <button class="btn btn-add" data-name="馬鈴薯燉肉">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">馬鈴薯燉雞</span>
-        <select class="item-variant" aria-label="馬鈴薯燉雞 規格">
-          <option value="單包|200">單包 $200</option>
-          <option value="3包|580">3包 $580</option>
-        </select>
-        <button class="btn btn-add" data-name="馬鈴薯燉雞">加入</button>
-      </div>
-    </div>
+    </details>
 
     <!-- 料理幫手 -->
-    <h3 class="cat-title" id="cat-6">料理幫手<a class="cat-back" href="#categories">↑ 回分類</a></h3>
-    <figure class="cat-photo">
-      <img src="images/鹽麴腿排.jpg" alt="老闆家鹽麴腿排真空包裝" loading="lazy" width="1000" height="1000">
-      <figcaption>手工釀造鹽麴醃過的雞腿排，怎麼料理都好吃</figcaption>
-    </figure>
-    <div class="menu-list">
-      <div class="menu-item">
-        <span class="item-name">鹽麴腿排</span>
-        <select class="item-variant" aria-label="鹽麴腿排 規格">
-          <option value="單片|125">單片 $125</option>
-          <option value="10片|1200">10片 $1200</option>
-          <option value="20片|2200">20片 $2200</option>
-        </select>
-        <button class="btn btn-add" data-name="鹽麴腿排">加入</button>
+    <details class="cat-block" id="cat-6" open>
+      <summary class="cat-title"><span class="cat-title-text">料理幫手</span><span class="cat-count"></span></summary>
+      <div class="cat-body">
+        <figure class="cat-photo">
+          <img src="images/鹽麴腿排.jpg" alt="老闆家鹽麴腿排真空包裝" loading="lazy" width="1000" height="1000">
+          <figcaption>手工釀造鹽麴醃過的雞腿排，怎麼料理都好吃</figcaption>
+        </figure>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="item-name">鹽麴腿排</span>
+            <select class="item-variant" aria-label="鹽麴腿排 規格">
+              <option value="單片|125">單片 $125</option>
+              <option value="10片|1200">10片 $1200</option>
+              <option value="20片|2200">20片 $2200</option>
+            </select>
+            <button class="btn btn-add" data-name="鹽麴腿排">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">鹽麴梅花排</span>
+            <select class="item-variant" aria-label="鹽麴梅花排 規格">
+              <option value="單片|225">單片 $225</option>
+              <option value="3片|660">3片 $660</option>
+              <option value="6片|1300">6片 $1300</option>
+            </select>
+            <button class="btn btn-add" data-name="鹽麴梅花排">加入</button>
+          </div>
+          <div class="menu-item">
+            <span class="item-name">去刺金目鱸魚</span>
+            <select class="item-variant" aria-label="去刺金目鱸魚 規格">
+              <option value="單片|145">單片 $145</option>
+              <option value="10片|1390">10片 $1390</option>
+            </select>
+            <button class="btn btn-add" data-name="去刺金目鱸魚">加入</button>
+          </div>
+        </div>
+
+        <p class="cat-foot"><a class="cat-back" href="#categories">↑ 回分類</a></p>
       </div>
-      <div class="menu-item">
-        <span class="item-name">鹽麴梅花排</span>
-        <select class="item-variant" aria-label="鹽麴梅花排 規格">
-          <option value="單片|225">單片 $225</option>
-          <option value="3片|660">3片 $660</option>
-          <option value="6片|1300">6片 $1300</option>
-        </select>
-        <button class="btn btn-add" data-name="鹽麴梅花排">加入</button>
-      </div>
-      <div class="menu-item">
-        <span class="item-name">去刺金目鱸魚</span>
-        <select class="item-variant" aria-label="去刺金目鱸魚 規格">
-          <option value="單片|145">單片 $145</option>
-          <option value="10片|1390">10片 $1390</option>
-        </select>
-        <button class="btn btn-add" data-name="去刺金目鱸魚">加入</button>
-      </div>
-    </div>
+    </details>
 
   </div>
 </section>
@@ -1578,6 +1622,7 @@
 <script src="js/combo.js"></script>
 <script src="js/secret.js"></script>
 <script src="js/newyear.js"></script>
+<script src="js/menu-fold.js"></script>
 <script src="js/faq.js"></script>
 <script src="js/ui.js"></script>
 </body>
