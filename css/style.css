@@ -1431,3 +1431,8 @@ section { padding: 64px 0; }
 @media (max-width: 600px) {
   .cat-block { margin-top: 14px; }  /* 收起來是一條一條的標題列，間距不用像攤開時那麼大 */
 }
+
+/* 食譜開頭的說明句（哪一款商品、可以怎麼變化），以及步驟標題 */
+.recipe-intro { color: var(--text-mute); font-size: 0.93rem; line-height: 1.85; margin-bottom: 16px; }
+.recipe-intro a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.recipe-body ol li b { color: var(--text); }
