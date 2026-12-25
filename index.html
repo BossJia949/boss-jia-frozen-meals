@@ -711,15 +711,23 @@
         </select>
         <button class="btn btn-add" data-name="麻婆肉醬">加入</button>
       </div>
-      <div class="menu-item">
+      <div class="menu-item has-note">
         <span class="item-name">義式番茄肉醬 <span class="tag-new">NEW</span></span>
-        <!-- 只有「一組 8 包」這一個選項，沒有單包可買：老闆家規定一次要訂整組。
+        <!-- 整份菜單只有這一款標份量（卡片最下面那一行）。原因：常見問題寫「炸醬、肉燥類的小包
+             約 2 人份」，這款一包約 1 人份，客人容易把它歸到肉燥類、以為一包夠 2 人吃。
+             （老闆家 2026-12-25 指定標份量；日式肉味噌沒有這個問題，所以沒標。）
+
+             標在卡片底部、不放品名底下：桌機兩欄時品名那一欄只有約 110px，
+             放在品名底下會被擠成兩行，整列從 62px 撐到 116px，連隔壁那張也被拉高。
+
+             只有「一組 8 包」這一個選項，沒有單包可買：老闆家規定一次要訂整組。
              一包 $150、一組 $1200。要多買就多按幾次「加入」，購物車會顯示 x2、x3。
              之前賣過，2026-12-25 起改成常態訂購。 -->
         <select class="item-variant" aria-label="義式番茄肉醬 規格">
           <option value="一組8包|1200">一組8包 $1200</option>
         </select>
         <button class="btn btn-add" data-name="義式番茄肉醬">加入</button>
+        <small class="item-note">每包 150 克，大約 1 人份</small>
       </div>
       <div class="menu-item">
         <span class="item-name">日式肉味噌 <span class="tag-new">NEW</span></span>

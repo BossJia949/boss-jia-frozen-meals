@@ -626,6 +626,17 @@ section { padding: 64px 0; }
   vertical-align: middle;
   margin-left: 4px;
 }
+/* 帶備註的品項（目前只有義式番茄肉醬，標份量）：備註獨佔卡片最下面一整行。
+   不放在品名底下，是因為桌機兩欄時品名那欄只有約 110px，備註會被擠成兩行，
+   整列從 62px 撐到 116px。手機版本來就會換行（見下方 @media），這裡只是讓桌機也能換。 */
+.menu-item.has-note { flex-wrap: wrap; }
+.item-note {
+  flex: 1 1 100%;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-mute);
+  margin-top: -2px;   /* 抵掉一點 flex gap，讓備註貼近上面那排控制項 */
+}
 .item-variant,
 .item-option {
   border: 1px solid var(--border);
