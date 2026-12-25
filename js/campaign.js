@@ -1,4 +1,4 @@
-/* 限時檔期的共用零件。js/combo.js 與 js/secret.js 都靠這支，所以要排在它們前面。
+/* 限時檔期的共用零件。js/combo.js、js/secret.js、js/newyear.js 都靠這支，所以要排在它們前面。
  *
  * 為什麼要抽出來共用：
  *   read()   決定「客人到底看不看得到這一塊」。那是整個機制裡唯一會出事的地方 ——
@@ -46,19 +46,31 @@ window.BossJiaCampaign = (function () {
   /**
    * 接起一個「任選 N 包」的選單。
    * root 底下要有 .combo-opt（每個帶 data-name）與 −／＋ 按鈕。
-   * cfg: { size, countEl, addBtn, readyText, onAdd(variant) }
+   *
+   * cfg:
+   *   size       要選幾包。數字，或回傳數字的函式（過年檔的 A／B／C 區可以切換「3 包／5 包」）
+   *   readyText  選滿之後顯示的字。字串或函式
+   *   countEl / addBtn
+   *   beforeAdd  選填。回傳 false 就不加入，而且**保留客人已經選好的** ——
+   *              過年檔用它檢查「有沒有先選出貨日期」，沒選的話不能讓客人白選一輪又被清空
+   *   onAdd(variant)
+   *
+   * 回傳 { render, reset, total }，給需要在外面改 size 的呼叫端用。
    */
   function picker(root, cfg) {
     var opts = [].slice.call(root.querySelectorAll(".combo-opt"));
     var picks = {};   // 品名 → 包數
+
+    function val(x) { return typeof x === "function" ? x() : x; }
 
     function total() {
       return Object.keys(picks).reduce(function (s, k) { return s + picks[k]; }, 0);
     }
 
     function render() {
+      var size = val(cfg.size);
       var n = total();
-      var left = cfg.size - n;
+      var left = size - n;
 
       opts.forEach(function (li) {
         var q = picks[li.dataset.name] || 0;
@@ -69,11 +81,14 @@ window.BossJiaCampaign = (function () {
         li.querySelector('[data-step="-1"]').disabled = q <= 0;
       });
 
+      // left < 0 只會發生在「已經選了 5 包、又把方案改成 3 包」這種情況（外面會先清掉，這裡是保險）
       cfg.countEl.textContent = left > 0
         ? "已選 " + n + " 包，還要再選 " + left + " 包"
-        : "已選滿 " + cfg.size + " 包，" + cfg.readyText;
-      cfg.countEl.classList.toggle("is-ready", left <= 0);
-      cfg.addBtn.disabled = left > 0;
+        : left === 0
+          ? "已選滿 " + size + " 包，" + val(cfg.readyText)
+          : "已選 " + n + " 包，超過 " + size + " 包，請減少 " + (-left) + " 包";
+      cfg.countEl.classList.toggle("is-ready", left === 0);
+      cfg.addBtn.disabled = left !== 0;
     }
 
     root.addEventListener("click", function (e) {
@@ -82,7 +97,7 @@ window.BossJiaCampaign = (function () {
       var li = btn.closest(".combo-opt");
       var name = li.dataset.name;
       var step = Number(btn.dataset.step);
-      if (step > 0 && total() >= cfg.size) return;
+      if (step > 0 && total() >= val(cfg.size)) return;
       var next = (picks[name] || 0) + step;
       if (next < 0) next = 0;
       picks[name] = next;
@@ -91,7 +106,8 @@ window.BossJiaCampaign = (function () {
     });
 
     cfg.addBtn.addEventListener("click", function () {
-      if (total() !== cfg.size) return;
+      if (total() !== val(cfg.size)) return;
+      if (cfg.beforeAdd && cfg.beforeAdd() === false) return;
       // 規格寫成「義式番茄肉醬×6・日式肉味噌×4」，老闆家收到訂單就知道要做哪幾包
       var variant = opts
         .filter(function (li) { return picks[li.dataset.name]; })
@@ -108,6 +124,7 @@ window.BossJiaCampaign = (function () {
     });
 
     render();
+    return { render: render, reset: function () { picks = {}; render(); }, total: total };
   }
 
   return { today: today, slash: slash, read: read, picker: picker };

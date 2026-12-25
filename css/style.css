@@ -132,7 +132,8 @@ img { max-width: 100%; display: block; }
   gap: 12px;
   justify-content: center;
 }
-.btn-add {
+.btn-add,
+.ny-add {
   background: var(--gold);
   color: var(--green-deepest);
   padding: 8px 16px;
@@ -140,7 +141,8 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   font-size: 0.85rem;
 }
-.btn-add:hover { background: var(--gold-light); }
+.btn-add:hover,
+.ny-add:hover { background: var(--gold-light); }
 
 /* Hero */
 .hero {
@@ -1289,3 +1291,101 @@ section { padding: 64px 0; }
   .secret-title { font-size: 1.35rem; }
   .secret-card-price { font-size: 1.35rem; }
 }
+
+/* ── 過年冷凍包優惠（#newyear）──
+   外框、標題沿用 .combo；任選的步進器沿用 .combo-opt／.combo-step／.combo-bar。
+   這裡只有：出貨日期選擇器、可摺疊的分區卡片、單品區。 */
+.ny-step { font-weight: 700; color: var(--gold); margin: 4px 0 10px; }
+
+.ship-pick {
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  margin: 0 0 22px;
+  min-width: 0;            /* fieldset 預設會撐到內容寬度，手機上會把頁面撐出橫向捲軸 */
+}
+.ship-pick legend { padding: 0 8px; font-weight: 700; color: var(--gold); }
+.ship-rule {
+  background: rgba(248, 184, 88, 0.12);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.ship-rule b { color: var(--gold); }
+.ship-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.ship-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-deepest);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  min-height: 52px;
+  cursor: pointer;
+}
+.ship-opt input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--gold); }
+.ship-opt-text { flex: 1; min-width: 0; }
+.ship-opt-name { display: block; font-weight: 700; }
+.ship-opt-note { display: block; font-size: 0.78rem; color: var(--text-mute); }
+.ship-opt.is-picked { border-color: var(--gold); }
+.ship-opt.is-closed { opacity: 0.55; cursor: not-allowed; }
+.ship-full { font-size: 0.78rem; font-weight: 700; color: var(--raspberry-light); }
+.ship-warn { margin-top: 10px; color: var(--raspberry-light); font-weight: 700; }
+.ship-opt:focus-within,
+.ny-tier-opt:focus-within { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+.ny-zone {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+.ny-zone[open] { border-color: var(--gold); }
+.ny-zone-sum {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 48px 14px 16px;   /* 右邊留位置給「＋／－」 */
+  min-height: 52px;
+}
+.ny-zone-sum::-webkit-details-marker { display: none; }
+/* 展開符號釘在右上角，不要讓它當成第三個 flex 項目被擠到下一行（手機上標題會折成三行） */
+.ny-zone-sum::after {
+  content: "＋";
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.ny-zone[open] .ny-zone-sum::after { content: "－"; }
+.ny-zone-name { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+.ny-zone-desc { font-size: 0.85rem; color: var(--text-mute); }
+.ny-zone-body { padding: 0 16px 16px; }
+
+.ny-tier { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.ny-tier-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ny-tier-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--gold); }
+.ny-tier-opt.is-picked { border-color: var(--gold); color: var(--gold); }
+
+.ny-others { margin-top: 18px; }
+.ny-others-title { font-size: 1rem; color: var(--gold); margin-bottom: 10px; }
+
+.cart-note { color: var(--gold); font-weight: 700; }

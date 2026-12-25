@@ -3,6 +3,10 @@
   const LINE_ID = "@727qzmzu";
   const LINE_ADD_URL = "https://lin.ee/PQPzlSx";
   const cart = {};
+  // 訂單層級的附註（例如過年檔客人選的出貨區間），以 tag 分組。
+  // 只有購物車裡還有帶同一個 tag 的品項時才會顯示、才會寫進訂單，
+  // 所以客人把那些品項全部移除，附註也跟著消失，不會留在平常的訂單上。
+  const notes = {};
 
   const cartListEl = document.getElementById("cart-list");
   const cartTotalEl = document.getElementById("cart-total");
@@ -54,6 +58,12 @@
       : "這個方式是「貨到付款」，到超商取貨時付款";
   }
 
+  /** 目前購物車裡有帶 tag 的品項 → 對應的訂單附註（沒設定的 tag 略過） */
+  function activeNotes(items) {
+    const tags = new Set(items.map((i) => i.tag).filter(Boolean));
+    return [...tags].map((t) => notes[t]).filter(Boolean);
+  }
+
   function renderCart() {
     const items = Object.values(cart);
     cartListEl.innerHTML = "";
@@ -77,6 +87,13 @@
 
         li.appendChild(label);
         li.appendChild(right);
+        cartListEl.appendChild(li);
+      });
+
+      activeNotes(items).forEach((n) => {
+        const li = document.createElement("li");
+        li.className = "cart-note";
+        li.textContent = `${n.label}：${n.value}`;
         cartListEl.appendChild(li);
       });
     }
@@ -119,6 +136,8 @@
       lines.join("\n") +
       `\n合計：NT$${total}` +
       `\n配送方式：${ship.label}${shipNote}` +
+      // 限時檔的訂單附註（例如過年檔的出貨區間），緊接在配送方式後面
+      activeNotes(items).map((n) => `\n${n.label}：${n.value}`).join("") +
       // 寫進訂單，省掉「那我要怎麼付錢」這一輪來回
       `\n付款方式：${ship.pay}`
     );
@@ -227,10 +246,19 @@
   // 這裡只負責收進購物車 —— 購物車不需要知道「組合」這個概念，
   // 所以免運門檻、訂單文字、移除按鈕全部照舊運作，不用為組合開特例。
   window.BossJiaCart = {
-    add: function (name, variant, price) {
-      var key = name + "|" + variant;
-      if (!cart[key]) cart[key] = { key: key, name: name, variant: variant, price: price, qty: 0 };
+    // tag 是選填的：限時檔的品項帶一個字串，購物車就會把它跟 setNote 設的附註綁在一起。
+    // tag 也要進 key —— 檔期品項常常跟平常菜單同名同規格（例如「客家控肉」大），
+    // 但價格不一樣；key 不分開的話，第二次加入會被併進第一筆、價格算錯。
+    add: function (name, variant, price, tag) {
+      var key = (tag ? tag + "|" : "") + name + "|" + variant;
+      if (!cart[key]) cart[key] = { key: key, name: name, variant: variant, price: price, qty: 0, tag: tag || "" };
       cart[key].qty += 1;
+      renderCart();
+    },
+    // 設定（或傳空字串清掉）一則訂單附註。只有購物車裡還有同 tag 的品項時才會出現。
+    setNote: function (tag, label, value) {
+      if (value) notes[tag] = { label: label, value: value };
+      else delete notes[tag];
       renderCart();
     }
   };

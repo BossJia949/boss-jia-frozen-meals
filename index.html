@@ -225,6 +225,198 @@
 
 <main>
 
+<!-- ══ 過年冷凍包優惠（大包裝）══ 目前狀態：上線中，12/25–1/2 ══
+
+     老闆家 2026-12-25 拍板。品項與價格照去年（2026 過年冷凍包）的菜單圖，
+     這次只改一件事：客人要選「出貨日期」，而且是先選先贏。
+
+     ── 名稱對照（圖上 → 網站現行名稱）──
+       香菇蔥燒雞      → 蔥燒雞腿丁       ⚠️ 價格相同（大 $430），推測是改名，待老闆家確認
+       鹽麴香菇蒸嫩雞  → 鹽麴鮮菇蒸嫩雞   ⚠️ 價格相同（大 $500），推測是改名，待老闆家確認
+       日式醬燒雞      → 日式醬燒雞腿丁
+       泰式打拋豬      → 泰式打拋豬肉
+       香菇雞湯        → 魚池香菇雞湯
+       蒜頭雞湯        → 濃白蒜頭雞湯
+       麻油雞          → 客家純麻油雞
+     訂單是照這裡的字串傳進 LINE 的，所以一律用網站現行名稱，老闆家才對得上菜單。
+
+     ── 要客人看得到，四個條件必須同時成立（缺一個就整塊從頁面移除）──
+       ① data-live="on"          人工開關
+       ② data-start / data-end   兩個都有填（YYYY-MM-DD，含當天）
+       ③ 今天在起訖日之間        —— 1/3 起自動下架，不用回來處理
+       ④ 至少有一個分區或單品
+
+     ── 出貨區間滿了怎麼關 ──
+       把那一格 <label class="ship-opt"> 的 data-closed 從 "false" 改成 "true"，
+       客人就選不到它，旁邊會標「已額滿」。要重新開放就改回 "false"。
+       ⚠️ 網站有 10 分鐘快取：關掉之後最多 10 分鐘才對所有人生效，這段時間
+          還是可能有人選到。訂單上會寫出貨區間，老闆家再跟客人改期。
+
+     ── 其他 ──
+       出貨日期是「整張訂單」一個，寫在訂單的「出貨日期：」那一行。
+       客人加了這一區的任何品項，就必須先選出貨日期。
+       3 包／5 包的價格在每個 radio 的 data-price，單包價在分區的 data-unit-price。
+       畫面上的價格字樣全由 js/newyear.js 從這些 data-* 組出來，不寫死兩份。
+
+     要先看版面：網址加 ?preview=newyear，會強制顯示並標明客人看不到。 -->
+<section class="combo newyear" id="newyear" hidden
+         data-live="on"
+         data-start="2026-12-25" data-end="2027-01-02">
+  <div class="container">
+    <p class="combo-flag">限時訂購</p>
+    <h2 class="combo-title">過年冷凍包優惠</h2>
+    <p class="combo-dates" id="newyear-dates"></p>
+    <p class="combo-sub">大包裝規格，過年全家一起吃。滿 $1300 超商取貨免運。</p>
+
+    <fieldset class="ship-pick">
+      <legend>① 先選出貨日期</legend>
+      <p class="ship-rule">
+        出貨日期<b>先選先贏</b>：某個區間滿單後，我們會關閉那個區間，只能改選其他區間。想挑日期，要趁早下單。
+      </p>
+      <div class="ship-grid">
+        <label class="ship-opt" data-closed="false">
+          <input type="radio" name="ny-ship" value="隨意（沒有一定要過年吃，做好就出貨）">
+          <span class="ship-opt-text">
+            <span class="ship-opt-name">隨意</span>
+            <span class="ship-opt-note">沒有一定要過年吃，做好就出貨</span>
+          </span>
+          <span class="ship-full" hidden>已額滿</span>
+        </label>
+        <label class="ship-opt" data-closed="false">
+          <input type="radio" name="ny-ship" value="1/8–1/14 區間">
+          <span class="ship-opt-text">
+            <span class="ship-opt-name">1/8 – 1/14</span>
+          </span>
+          <span class="ship-full" hidden>已額滿</span>
+        </label>
+        <label class="ship-opt" data-closed="false">
+          <input type="radio" name="ny-ship" value="1/15–1/21 區間">
+          <span class="ship-opt-text">
+            <span class="ship-opt-name">1/15 – 1/21</span>
+          </span>
+          <span class="ship-full" hidden>已額滿</span>
+        </label>
+        <label class="ship-opt" data-closed="false">
+          <input type="radio" name="ny-ship" value="1/22–1/28 區間">
+          <span class="ship-opt-text">
+            <span class="ship-opt-name">1/22 – 1/28</span>
+          </span>
+          <span class="ship-full" hidden>已額滿</span>
+        </label>
+      </div>
+      <p class="ship-warn" id="ny-warn" role="alert" hidden>請先選一個出貨日期，才能加入購物車。</p>
+    </fieldset>
+
+    <p class="ny-step">② 選要訂的品項</p>
+
+    <details class="ny-zone" data-name="過年A區 大包" data-unit-name="大包" data-unit-price="430">
+      <summary class="ny-zone-sum">
+        <span class="ny-zone-name">A區</span>
+        <span class="ny-zone-desc"></span>
+      </summary>
+      <div class="ny-zone-body">
+        <div class="ny-tier" role="radiogroup" aria-label="A區 要選幾包">
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-A" value="3" data-price="1250" checked><span class="ny-tier-text"></span></label>
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-A" value="5" data-price="2000"><span class="ny-tier-text"></span></label>
+        </div>
+        <ul class="combo-pool">
+          <li class="combo-opt" data-name="三杯雞腿丁"></li>
+          <li class="combo-opt" data-name="蔥燒雞腿丁"></li>
+          <li class="combo-opt" data-name="照燒雞腿丁"></li>
+          <li class="combo-opt" data-name="日式醬燒雞腿丁"></li>
+          <li class="combo-opt" data-name="魚池香菇肉燥"></li>
+          <li class="combo-opt" data-name="鮮脆瓜仔肉燥"></li>
+        </ul>
+        <div class="combo-bar">
+          <p class="combo-count" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary ny-zone-add" disabled>加入購物車</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="ny-zone" data-name="過年B區 大包" data-unit-name="大包" data-unit-price="500">
+      <summary class="ny-zone-sum">
+        <span class="ny-zone-name">B區</span>
+        <span class="ny-zone-desc"></span>
+      </summary>
+      <div class="ny-zone-body">
+        <div class="ny-tier" role="radiogroup" aria-label="B區 要選幾包">
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-B" value="3" data-price="1450" checked><span class="ny-tier-text"></span></label>
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-B" value="5" data-price="2300"><span class="ny-tier-text"></span></label>
+        </div>
+        <ul class="combo-pool">
+          <li class="combo-opt" data-name="鹽麴鮮菇蒸嫩雞"></li>
+          <li class="combo-opt" data-name="泰式打拋豬肉" data-note="預設微辣，要不辣／小辣請在 LINE 說"></li>
+          <li class="combo-opt" data-name="雙椒皮蛋肉燥" data-note="會辣"></li>
+          <li class="combo-opt" data-name="秘製台式炸醬"></li>
+        </ul>
+        <div class="combo-bar">
+          <p class="combo-count" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary ny-zone-add" disabled>加入購物車</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="ny-zone" data-name="過年C區 雞湯" data-unit-name="單包" data-unit-price="190">
+      <summary class="ny-zone-sum">
+        <span class="ny-zone-name">C區</span>
+        <span class="ny-zone-desc"></span>
+      </summary>
+      <div class="ny-zone-body">
+        <div class="ny-tier" role="radiogroup" aria-label="C區 要選幾包">
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-C" value="3" data-price="550" checked><span class="ny-tier-text"></span></label>
+          <label class="ny-tier-opt"><input type="radio" name="ny-tier-C" value="5" data-price="900"><span class="ny-tier-text"></span></label>
+        </div>
+        <ul class="combo-pool">
+          <li class="combo-opt" data-name="魚池香菇雞湯"></li>
+          <li class="combo-opt" data-name="濃白蒜頭雞湯"></li>
+          <li class="combo-opt" data-name="剝皮辣椒雞湯" data-note="會辣，無法做不辣"></li>
+          <li class="combo-opt" data-name="牛蒡雲耳雞湯"></li>
+          <li class="combo-opt" data-name="鳳梨蔭瓜雞湯"></li>
+          <li class="combo-opt" data-name="白胡椒雞湯"></li>
+        </ul>
+        <div class="combo-bar">
+          <p class="combo-count" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary ny-zone-add" disabled>加入購物車</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="ny-others">
+      <h3 class="ny-others-title">其他熱門必點</h3>
+      <div class="menu-list">
+        <div class="menu-item ny-item" data-name="客家純麻油雞">
+          <span class="item-name">客家純麻油雞</span>
+          <select class="item-variant" aria-label="客家純麻油雞 規格">
+            <option value="單包|280">單包 $280</option>
+            <option value="3包|800">3包 $800</option>
+          </select>
+          <select class="item-option" aria-label="客家純麻油雞 米酒">
+            <option value="有米酒" selected>有米酒</option>
+            <option value="酒煮掉">酒煮掉</option>
+            <option value="不加米酒">不加米酒</option>
+          </select>
+          <button type="button" class="btn ny-add">加入</button>
+        </div>
+        <div class="menu-item ny-item" data-name="紅燒燉黑豬肉">
+          <span class="item-name">紅燒燉黑豬肉</span>
+          <select class="item-variant" aria-label="紅燒燉黑豬肉 規格">
+            <option value="大|500">大 $500</option>
+          </select>
+          <button type="button" class="btn ny-add">加入</button>
+        </div>
+        <div class="menu-item ny-item" data-name="客家控肉">
+          <span class="item-name">客家控肉</span>
+          <select class="item-variant" aria-label="客家控肉 規格">
+            <option value="大|500">大 $500</option>
+          </select>
+          <button type="button" class="btn ny-add">加入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ 「隱藏版」限時特賣 ══ 目前狀態：已收攤（11/28 結束），開關已撥回 off ══
 
      老闆家 2026-11-23 拍板。義式番茄肉醬與日式肉味噌兩款**平常不在菜單上**，
@@ -1384,6 +1576,7 @@
 <script src="js/campaign.js"></script>
 <script src="js/combo.js"></script>
 <script src="js/secret.js"></script>
+<script src="js/newyear.js"></script>
 <script src="js/faq.js"></script>
 <script src="js/ui.js"></script>
 </body>
